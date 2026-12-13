@@ -2,6 +2,10 @@
 
 A Herdr mod to maintain the mods in `~/.config/herdr-app/mods/`: list them, filter by `yours` or `shipped`, search by name, and uninstall the ones you added.
 
+![mod-list](mods/mod-list/preview.png)
+
+The preview is a rendering with invented mod names, not a screenshot.
+
 ## Install
 
 ### With an agent
