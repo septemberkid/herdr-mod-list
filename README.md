@@ -4,13 +4,28 @@ A Herdr mod to maintain the mods in `~/.config/herdr-app/mods/`: list them, filt
 
 ## Install
 
-Copy the `mod-list/` folder into `~/.config/herdr-app/mods/`, then run:
+### With an agent
+
+Paste this into an agent session (Claude Code, Codex, or any agent that can run shell commands):
+
+```
+Read ~/.config/herdr-app/AGENTS.md, then add this mod: https://github.com/septemberkid/herdr-mod-list
+```
+
+The agent follows the add-a-mod steps in `AGENTS.md`. It reads `RECIPE.md` and the files, tells you that the mod runs `ls` and `rm`, copies `mods/mod-list` into `~/.config/herdr-app/mods/` without overwriting anything, and runs `herdr-app check`. It needs no `keys.json`, no layout block and no change outside that folder.
+
+### By hand
 
 ```sh
+git clone https://github.com/septemberkid/herdr-mod-list
+mkdir -p ~/.config/herdr-app/mods
+cp -R herdr-mod-list/mods/mod-list ~/.config/herdr-app/mods/
 herdr-app check ~/.config/herdr-app/mods/mod-list
 ```
 
-Open it from the command palette: "Manage mods".
+Then open the command palette and run **Manage mods**.
+
+If `~/.config/herdr-app/mods/mod-list` already exists, copy to another folder name and change the `"name"` value in the `palette` entry of `mod.json` to match.
 
 ## What it does on your machine
 
@@ -24,4 +39,8 @@ Open it from the command palette: "Manage mods".
 - Uninstall does not touch `layouts/` or `keys.json`, so a layout that uses the mod keeps a blank block.
 - Folder names with spaces or a leading dot are not listed.
 
-See [mod-list/RECIPE.md](mod-list/RECIPE.md) for the brief to rebuild it.
+See [mods/mod-list/RECIPE.md](mods/mod-list/RECIPE.md) for the brief to rebuild it.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
