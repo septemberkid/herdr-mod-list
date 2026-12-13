@@ -1,0 +1,6 @@
+{
+  "place": "none",
+  "palette": [
+    { "title": "Manage mods", "command": "mod.open", "args": { "name": "mod-list" }, "words": "mods uninstall remove list" }
+  ]
+}
